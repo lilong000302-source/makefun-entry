@@ -1,5 +1,17 @@
-import os
-os.makedirs("/output", exist_ok=True)
-line = "Your session has expired. So has my patience, my unsaved work, and the version of me that still believed in autosave. Log in again."
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(line + "\n")
+from pathlib import Path
+
+OUTPUT_DIR = Path("/output")
+ENTRY_FILE = OUTPUT_DIR / "entry.txt"
+MESSAGE = (
+    "Your session has expired, along with my unsaved work, my patience, "
+    "and my faith in autosave. Please log in again, hero."
+)
+
+
+def main() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    ENTRY_FILE.write_text(MESSAGE + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
