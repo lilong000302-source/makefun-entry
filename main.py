@@ -2,15 +2,15 @@ from pathlib import Path
 
 OUTPUT_DIR = Path("/output")
 ENTRY_FILE = OUTPUT_DIR / "entry.txt"
-IDEA = (
-    "Make each daily check-in mint a streak badge that unlocks a team quest, "
-    "so missing a day breaks the team's streak and friends pull you back tomorrow."
+POPUP = (
+    "Restart required to install updates. Yes, now, with 40 unsaved tabs open. "
+    "'Remind me later' is decorative; we both know how this ends."
 )
 
 
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    ENTRY_FILE.write_text(IDEA + "\n", encoding="utf-8")
+    ENTRY_FILE.write_text(POPUP + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
